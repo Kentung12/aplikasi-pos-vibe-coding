@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
 import { useStore } from '../store/useStore';
+import { useUiStore } from '../store/useUiStore';
 import { formatRupiah } from '../utils/format';
 import { mockCategories } from '../data/mockData';
 import {
@@ -15,6 +16,8 @@ import {
 } from 'lucide-react';
 import type { PaymentMethod } from '../types';
 
+const API_URL = 'http://localhost:3001';
+
 export const POS = () => {
   const {
     products,
@@ -24,9 +27,12 @@ export const POS = () => {
     updateCartQuantity,
     clearCart,
     settings,
-    checkout,
     currentUser,
+    setProducts,
+    setTransactions,
   } = useStore();
+
+  const { showToast } = useUiStore();
 
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -34,6 +40,7 @@ export const POS = () => {
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('Tunai');
   const [amountReceived, setAmountReceived] = useState<string>('');
   const [receiptData, setReceiptData] = useState<any>(null);
+  const [isProcessingPayment, setIsProcessingPayment] = useState(false);
 
   const filteredProducts = useMemo(() => {
     return products.filter((product) => {
@@ -56,6 +63,27 @@ export const POS = () => {
   const tax = subtotal * (settings.taxRate / 100);
   const total = subtotal + tax;
 
+  const refreshProductsAndTransactions = async () => {
+    const [productsResponse, transactionsResponse] = await Promise.all([
+      fetch(`${API_URL}/api/products`),
+      fetch(`${API_URL}/api/transactions`),
+    ]);
+
+    if (!productsResponse.ok) {
+      throw new Error('Gagal mengambil ulang data produk');
+    }
+
+    if (!transactionsResponse.ok) {
+      throw new Error('Gagal mengambil ulang data transaksi');
+    }
+
+    const latestProducts = await productsResponse.json();
+    const latestTransactions = await transactionsResponse.json();
+
+    setProducts(latestProducts);
+    setTransactions(latestTransactions);
+  };
+
   const handleCheckout = () => {
     if (cart.length === 0) return;
 
@@ -63,21 +91,66 @@ export const POS = () => {
     setAmountReceived(total.toString());
   };
 
-  const processPayment = () => {
+  const processPayment = async () => {
+    if (cart.length === 0) return;
+
     const received = paymentMethod === 'Tunai' ? Number(amountReceived) : total;
 
     if (received < total) {
-      alert('Uang yang diterima kurang dari total pembayaran!');
+      showToast('error', 'Uang yang diterima kurang dari total pembayaran!');
       return;
     }
 
-    const transaction = checkout(
-      paymentMethod,
-      received,
-      currentUser?.name || 'Kasir',
-    );
+    try {
+      setIsProcessingPayment(true);
 
-    setReceiptData(transaction);
+      const transaction = {
+        id: `TRX-${Date.now()}`,
+        date: new Date().toISOString(),
+        items: [...cart],
+        subtotal,
+        discount: 0,
+        tax,
+        total,
+        paymentMethod,
+        amountReceived: received,
+        change: received >= total ? received - total : 0,
+        cashierName: currentUser?.name || 'Kasir',
+        status: 'Lunas',
+      };
+
+      const response = await fetch(`${API_URL}/api/transactions`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(transaction),
+      });
+
+      const savedTransaction = await response.json();
+
+      if (!response.ok) {
+        throw new Error(savedTransaction.message || 'Gagal menyimpan transaksi');
+      }
+
+      await refreshProductsAndTransactions();
+
+      clearCart();
+      setReceiptData(savedTransaction);
+
+      showToast('success', 'Transaksi berhasil diproses dan disimpan!');
+    } catch (error) {
+      console.error(error);
+
+      showToast(
+        'error',
+        error instanceof Error
+          ? error.message
+          : 'Gagal memproses transaksi!',
+      );
+    } finally {
+      setIsProcessingPayment(false);
+    }
   };
 
   const closeReceipt = () => {
@@ -89,9 +162,7 @@ export const POS = () => {
 
   return (
     <div className="flex flex-col lg:flex-row h-[calc(100vh-4rem)]">
-      {/* Product Section */}
       <div className="flex-1 flex flex-col h-full bg-gray-50 dark:bg-slate-900 overflow-hidden">
-        {/* Categories & Search */}
         <div className="p-4 bg-white dark:bg-dark border-b border-gray-200 dark:border-dark-light">
           <div className="flex flex-col sm:flex-row gap-4 justify-between">
             <div className="flex space-x-2 overflow-x-auto pb-2 sm:pb-0 hide-scrollbar">
@@ -137,7 +208,6 @@ export const POS = () => {
           </div>
         </div>
 
-        {/* Product Grid */}
         <div className="flex-1 overflow-y-auto p-4">
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             {filteredProducts.map((product) => (
@@ -203,7 +273,6 @@ export const POS = () => {
         </div>
       </div>
 
-      {/* Cart Section */}
       <div className="w-full lg:w-96 bg-white dark:bg-dark border-l border-gray-200 dark:border-dark-light flex flex-col h-full z-10 shadow-lg lg:shadow-none">
         <div className="p-4 border-b border-gray-200 dark:border-dark-light flex items-center justify-between bg-white dark:bg-dark z-10">
           <h2 className="text-lg font-bold text-gray-800 dark:text-white flex items-center">
@@ -316,7 +385,6 @@ export const POS = () => {
         </div>
       </div>
 
-      {/* Checkout Modal */}
       {isCheckoutModalOpen && !receiptData && (
         <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
           <div className="bg-white dark:bg-dark w-full max-w-md rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
@@ -401,16 +469,16 @@ export const POS = () => {
             <div className="p-5 border-t border-gray-200 dark:border-dark-light bg-gray-50 dark:bg-slate-800">
               <button
                 onClick={processPayment}
-                className="w-full py-3 bg-primary hover:bg-primary-dark text-white rounded-xl font-bold shadow-lg shadow-primary/30 transition-all"
+                disabled={isProcessingPayment}
+                className="w-full py-3 bg-primary hover:bg-primary-dark text-white rounded-xl font-bold shadow-lg shadow-primary/30 transition-all disabled:opacity-70"
               >
-                Bayar Sekarang
+                {isProcessingPayment ? 'Memproses...' : 'Bayar Sekarang'}
               </button>
             </div>
           </div>
         </div>
       )}
 
-      {/* Receipt Modal */}
       {receiptData && (
         <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
           <div className="bg-white dark:bg-dark w-full max-w-sm rounded-2xl shadow-2xl overflow-hidden flex flex-col">

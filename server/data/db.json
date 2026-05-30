@@ -1,0 +1,439 @@
+{
+  "products": [
+    {
+      "id": "p1779720118027",
+      "name": "Es Buah Segar",
+      "description": "",
+      "categoryId": "c2",
+      "price": 8000,
+      "cost": 5000,
+      "stock": 6,
+      "unit": "Porsi",
+      "image": "http://localhost:3001/uploads/1779722694831-ft-6D0K2.webp",
+      "isAvailable": true,
+      "isBestSeller": false,
+      "updatedAt": "2026-05-26T15:29:47.437Z"
+    },
+    {
+      "id": "p1779723594075",
+      "name": "Ayam Penyet Sambal Ijo",
+      "description": "",
+      "categoryId": "c1",
+      "price": 16000,
+      "cost": 12000,
+      "stock": 7,
+      "unit": "Porsi",
+      "image": "http://localhost:3001/uploads/1779723594069-iOgje_Cb.webp",
+      "isAvailable": true,
+      "isBestSeller": false,
+      "updatedAt": "2026-05-26T15:29:47.437Z"
+    }
+  ],
+  "transactions": [
+    {
+      "id": "TRX-1779809386887",
+      "date": "2026-05-26T15:29:46.887Z",
+      "items": [
+        {
+          "product": {
+            "id": "p1779720118027",
+            "name": "Es Buah Segar",
+            "description": "",
+            "categoryId": "c2",
+            "price": 8000,
+            "cost": 5000,
+            "stock": 7,
+            "unit": "Porsi",
+            "image": "http://localhost:3001/uploads/1779722694831-ft-6D0K2.webp",
+            "isAvailable": true,
+            "isBestSeller": false,
+            "updatedAt": "2026-05-25T16:22:24.450Z"
+          },
+          "quantity": 1
+        },
+        {
+          "product": {
+            "id": "p1779723594075",
+            "name": "Ayam Penyet Sambal Ijo",
+            "description": "",
+            "categoryId": "c1",
+            "price": 16000,
+            "cost": 12000,
+            "stock": 8,
+            "unit": "Porsi",
+            "image": "http://localhost:3001/uploads/1779723594069-iOgje_Cb.webp",
+            "isAvailable": true,
+            "isBestSeller": false,
+            "updatedAt": "2026-05-25T16:22:24.449Z"
+          },
+          "quantity": 1
+        }
+      ],
+      "subtotal": 24000,
+      "discount": 0,
+      "tax": 2400,
+      "total": 26400,
+      "paymentMethod": "Tunai",
+      "amountReceived": 26400,
+      "change": 0,
+      "cashierName": "Ferdiap",
+      "status": "Lunas"
+    },
+    {
+      "id": "TRX-1779726143826",
+      "date": "2026-05-25T16:22:23.826Z",
+      "items": [
+        {
+          "product": {
+            "id": "p1779723594075",
+            "name": "Ayam Penyet Sambal Ijo",
+            "description": "",
+            "categoryId": "c1",
+            "price": 16000,
+            "cost": 12000,
+            "stock": 10,
+            "unit": "Porsi",
+            "image": "http://localhost:3001/uploads/1779723594069-iOgje_Cb.webp",
+            "isAvailable": true,
+            "isBestSeller": false,
+            "updatedAt": "2026-05-25T16:16:04.144Z"
+          },
+          "quantity": 1
+        },
+        {
+          "product": {
+            "id": "p1779720118027",
+            "name": "Es Buah Segar",
+            "description": "",
+            "categoryId": "c2",
+            "price": 8000,
+            "cost": 5000,
+            "stock": 9,
+            "unit": "Porsi",
+            "image": "http://localhost:3001/uploads/1779722694831-ft-6D0K2.webp",
+            "isAvailable": true,
+            "isBestSeller": false,
+            "updatedAt": "2026-05-25T16:11:09.874Z"
+          },
+          "quantity": 1
+        }
+      ],
+      "subtotal": 24000,
+      "discount": 0,
+      "tax": 2400,
+      "total": 26400,
+      "paymentMethod": "Tunai",
+      "amountReceived": 26400,
+      "change": 0,
+      "cashierName": "Ferdiap",
+      "status": "Lunas"
+    },
+    {
+      "id": "TRX-1779726143826",
+      "date": "2026-05-25T16:22:23.826Z",
+      "items": [
+        {
+          "product": {
+            "id": "p1779723594075",
+            "name": "Ayam Penyet Sambal Ijo",
+            "description": "",
+            "categoryId": "c1",
+            "price": 16000,
+            "cost": 12000,
+            "stock": 10,
+            "unit": "Porsi",
+            "image": "http://localhost:3001/uploads/1779723594069-iOgje_Cb.webp",
+            "isAvailable": true,
+            "isBestSeller": false,
+            "updatedAt": "2026-05-25T16:16:04.144Z"
+          },
+          "quantity": 1
+        },
+        {
+          "product": {
+            "id": "p1779720118027",
+            "name": "Es Buah Segar",
+            "description": "",
+            "categoryId": "c2",
+            "price": 8000,
+            "cost": 5000,
+            "stock": 9,
+            "unit": "Porsi",
+            "image": "http://localhost:3001/uploads/1779722694831-ft-6D0K2.webp",
+            "isAvailable": true,
+            "isBestSeller": false,
+            "updatedAt": "2026-05-25T16:11:09.874Z"
+          },
+          "quantity": 1
+        }
+      ],
+      "subtotal": 24000,
+      "discount": 0,
+      "tax": 2400,
+      "total": 26400,
+      "paymentMethod": "Tunai",
+      "amountReceived": 26400,
+      "change": 0,
+      "cashierName": "Ferdiap",
+      "status": "Lunas"
+    },
+    {
+      "id": "TRX-1779725763785",
+      "date": "2026-05-25T16:16:03.785Z",
+      "items": [
+        {
+          "product": {
+            "id": "p1779723594075",
+            "name": "Ayam Penyet Sambal Ijo",
+            "description": "",
+            "categoryId": "c1",
+            "price": 16000,
+            "cost": 12000,
+            "stock": 11,
+            "unit": "Porsi",
+            "image": "http://localhost:3001/uploads/1779723594069-iOgje_Cb.webp",
+            "isAvailable": true,
+            "isBestSeller": false,
+            "updatedAt": "2026-05-25T16:14:17.484Z"
+          },
+          "quantity": 1
+        }
+      ],
+      "subtotal": 16000,
+      "discount": 0,
+      "tax": 1600,
+      "total": 17600,
+      "paymentMethod": "QRIS",
+      "amountReceived": 17600,
+      "change": 0,
+      "cashierName": "Ferdiap",
+      "status": "Lunas"
+    },
+    {
+      "id": "TRX-1779725656858",
+      "date": "2026-05-25T16:14:16.858Z",
+      "items": [
+        {
+          "product": {
+            "id": "p1779723594075",
+            "name": "Ayam Penyet Sambal Ijo",
+            "description": "",
+            "categoryId": "c1",
+            "price": 16000,
+            "cost": 12000,
+            "stock": 23,
+            "unit": "Porsi",
+            "image": "http://localhost:3001/uploads/1779723594069-iOgje_Cb.webp",
+            "isAvailable": true,
+            "isBestSeller": false,
+            "updatedAt": "2026-05-25T16:04:55.935Z"
+          },
+          "quantity": 6
+        }
+      ],
+      "subtotal": 96000,
+      "discount": 0,
+      "tax": 9600,
+      "total": 105600,
+      "paymentMethod": "Tunai",
+      "amountReceived": 105600,
+      "change": 0,
+      "cashierName": "Agustiani",
+      "status": "Lunas"
+    },
+    {
+      "id": "TRX-1779725656858",
+      "date": "2026-05-25T16:14:16.858Z",
+      "items": [
+        {
+          "product": {
+            "id": "p1779723594075",
+            "name": "Ayam Penyet Sambal Ijo",
+            "description": "",
+            "categoryId": "c1",
+            "price": 16000,
+            "cost": 12000,
+            "stock": 23,
+            "unit": "Porsi",
+            "image": "http://localhost:3001/uploads/1779723594069-iOgje_Cb.webp",
+            "isAvailable": true,
+            "isBestSeller": false,
+            "updatedAt": "2026-05-25T16:04:55.935Z"
+          },
+          "quantity": 6
+        }
+      ],
+      "subtotal": 96000,
+      "discount": 0,
+      "tax": 9600,
+      "total": 105600,
+      "paymentMethod": "Tunai",
+      "amountReceived": 105600,
+      "change": 0,
+      "cashierName": "Agustiani",
+      "status": "Lunas"
+    },
+    {
+      "id": "TRX-1779725469557",
+      "date": "2026-05-25T16:11:09.557Z",
+      "items": [
+        {
+          "product": {
+            "id": "p1779720118027",
+            "name": "Es Buah Segar",
+            "description": "",
+            "categoryId": "c2",
+            "price": 8000,
+            "cost": 5000,
+            "stock": 11,
+            "unit": "Porsi",
+            "image": "http://localhost:3001/uploads/1779722694831-ft-6D0K2.webp",
+            "isAvailable": true,
+            "isBestSeller": false,
+            "updatedAt": "2026-05-25T16:05:33.305Z"
+          },
+          "quantity": 2
+        }
+      ],
+      "subtotal": 16000,
+      "discount": 0,
+      "tax": 1600,
+      "total": 17600,
+      "paymentMethod": "Tunai",
+      "amountReceived": 17600,
+      "change": 0,
+      "cashierName": "Ferdiap",
+      "status": "Lunas"
+    },
+    {
+      "id": "TRX-1779725095891",
+      "date": "2026-05-25T16:04:55.891Z",
+      "items": [
+        {
+          "product": {
+            "id": "p1779720118027",
+            "name": "Es Buah Segar",
+            "description": "",
+            "categoryId": "c2",
+            "price": 8000,
+            "cost": 5000,
+            "stock": 11,
+            "unit": "Porsi",
+            "image": "http://localhost:3001/uploads/1779722694831-ft-6D0K2.webp",
+            "isAvailable": true,
+            "isBestSeller": false,
+            "updatedAt": "2026-05-25T15:55:15.052Z"
+          },
+          "quantity": 4
+        },
+        {
+          "product": {
+            "id": "p1779723594075",
+            "name": "Ayam Penyet Sambal Ijo",
+            "description": "",
+            "categoryId": "c1",
+            "price": 16000,
+            "cost": 12000,
+            "stock": 26,
+            "unit": "Porsi",
+            "image": "http://localhost:3001/uploads/1779723594069-iOgje_Cb.webp",
+            "isAvailable": true,
+            "isBestSeller": false,
+            "updatedAt": "2026-05-25T15:55:15.052Z"
+          },
+          "quantity": 3
+        }
+      ],
+      "subtotal": 80000,
+      "discount": 0,
+      "tax": 8000,
+      "total": 88000,
+      "paymentMethod": "Tunai",
+      "amountReceived": 88000,
+      "change": 0,
+      "cashierName": "Ferdiap",
+      "status": "Lunas"
+    },
+    {
+      "id": "TRX-1779724514759",
+      "date": "2026-05-25T15:55:14.759Z",
+      "items": [
+        {
+          "product": {
+            "id": "p1779720118027",
+            "name": "Es Buah Segar",
+            "description": "",
+            "categoryId": "c2",
+            "price": 8000,
+            "cost": 5000,
+            "stock": 12,
+            "unit": "Porsi",
+            "image": "http://localhost:3001/uploads/1779722694831-ft-6D0K2.webp",
+            "isAvailable": true,
+            "isBestSeller": false,
+            "updatedAt": "2026-05-25T15:24:54.838Z"
+          },
+          "quantity": 1
+        },
+        {
+          "product": {
+            "id": "p1779723594075",
+            "name": "Ayam Penyet Sambal Ijo",
+            "description": "",
+            "categoryId": "c1",
+            "price": 16000,
+            "cost": 12000,
+            "stock": 27,
+            "unit": "Porsi",
+            "image": "http://localhost:3001/uploads/1779723594069-iOgje_Cb.webp",
+            "isAvailable": true,
+            "isBestSeller": false,
+            "updatedAt": "2026-05-25T15:39:54.075Z"
+          },
+          "quantity": 1
+        }
+      ],
+      "subtotal": 24000,
+      "discount": 0,
+      "tax": 2400,
+      "total": 26400,
+      "paymentMethod": "Tunai",
+      "amountReceived": 26400,
+      "change": 0,
+      "cashierName": "Ferdiap",
+      "status": "Lunas"
+    }
+  ],
+  "categories": [
+    {
+      "id": "c1",
+      "name": "Makanan"
+    },
+    {
+      "id": "c2",
+      "name": "Minuman"
+    },
+    {
+      "id": "c3",
+      "name": "Tambahan"
+    }
+  ],
+  "users": [
+    {
+      "id": "u1779721328051",
+      "name": "Agustiani",
+      "email": "agustiani@gmail.com",
+      "password": "agus123",
+      "role": "cashier",
+      "avatar": "A"
+    },
+    {
+      "id": "u1779721426647",
+      "name": "Ferdiap",
+      "email": "ferdiardikaputro@gmail.com",
+      "password": "ferdi123",
+      "role": "admin",
+      "avatar": "F"
+    }
+  ]
+}

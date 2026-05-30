@@ -70,20 +70,8 @@ export const Dashboard = () => {
       });
     }
 
-    if (data.every((item) => item.total === 0)) {
-      return [
-        { name: 'Sen', total: 1200000 },
-        { name: 'Sel', total: 1500000 },
-        { name: 'Rab', total: 1100000 },
-        { name: 'Kam', total: 1800000 },
-        { name: 'Jum', total: 2200000 },
-        { name: 'Sab', total: 2800000 },
-        { name: 'Min', total: todaySales || 2500000 },
-      ];
-    }
-
     return data;
-  }, [transactions, todaySales]);
+  }, [transactions]);
 
   const topProducts = useMemo(() => {
     const counts: Record<string, { name: string; qty: number }> = {};
@@ -101,21 +89,9 @@ export const Dashboard = () => {
       });
     });
 
-    const sorted = Object.values(counts)
+    return Object.values(counts)
       .sort((a, b) => b.qty - a.qty)
       .slice(0, 5);
-
-    if (sorted.length === 0) {
-      return [
-        { name: 'Ayam Penyet Original', qty: 45 },
-        { name: 'Es Teh Manis', qty: 38 },
-        { name: 'Ayam Penyet Sambal Ijo', qty: 30 },
-        { name: 'Tahu Tempe', qty: 25 },
-        { name: 'Paket Nasi Ayam', qty: 20 },
-      ];
-    }
-
-    return sorted;
   }, [transactions]);
 
   return (
@@ -140,10 +116,10 @@ export const Dashboard = () => {
             </div>
           </div>
           <h2 className="text-3xl font-bold text-gray-800 dark:text-white">
-            {formatRupiah(todaySales || 2500000)}
+            {formatRupiah(todaySales)}
           </h2>
-          <p className="text-sm text-green-500 mt-2 flex items-center">
-            <span>+15% dari kemarin</span>
+          <p className="text-sm text-gray-500 mt-2 flex items-center">
+            <span>Data dari transaksi hari ini</span>
           </p>
         </div>
 
@@ -157,10 +133,10 @@ export const Dashboard = () => {
             </div>
           </div>
           <h2 className="text-3xl font-bold text-gray-800 dark:text-white">
-            {todayTransactions.length || 42}
+            {todayTransactions.length}
           </h2>
-          <p className="text-sm text-green-500 mt-2 flex items-center">
-            <span>+5% dari kemarin</span>
+          <p className="text-sm text-gray-500 mt-2 flex items-center">
+            <span>Jumlah transaksi hari ini</span>
           </p>
         </div>
 
@@ -174,7 +150,7 @@ export const Dashboard = () => {
             </div>
           </div>
           <h2 className="text-3xl font-bold text-gray-800 dark:text-white">
-            {todayItemsSold || 128}
+            {todayItemsSold}
           </h2>
           <p className="text-sm text-gray-500 mt-2">Porsi / Item</p>
         </div>
@@ -228,18 +204,17 @@ export const Dashboard = () => {
                   tickFormatter={(value) => `Rp${value / 1000}k`}
                 />
                 <Tooltip
-  formatter={(value) => {
-    const numericValue =
-      typeof value === 'number' ? value : Number(value ?? 0);
+                  formatter={(value) => {
+                    const numericValue =
+                      typeof value === 'number' ? value : Number(value ?? 0);
 
-    return [formatRupiah(numericValue), 'Pendapatan'];
-  }}
-  contentStyle={{
-    borderRadius: '8px',
-    border: 'none',
-    boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)',
-  }}
-
+                    return [formatRupiah(numericValue), 'Pendapatan'];
+                  }}
+                  contentStyle={{
+                    borderRadius: '8px',
+                    border: 'none',
+                    boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)',
+                  }}
                 />
                 <Line
                   type="monotone"
@@ -261,21 +236,27 @@ export const Dashboard = () => {
             </h3>
 
             <div className="space-y-4">
-              {topProducts.map((product, index) => (
-                <div key={product.name} className="flex items-center justify-between">
-                  <div className="flex items-center space-x-3">
-                    <div className="w-8 h-8 rounded bg-gray-100 dark:bg-slate-800 flex items-center justify-center font-bold text-gray-600 dark:text-gray-300">
-                      {index + 1}
+              {topProducts.length > 0 ? (
+                topProducts.map((product, index) => (
+                  <div key={product.name} className="flex items-center justify-between">
+                    <div className="flex items-center space-x-3">
+                      <div className="w-8 h-8 rounded bg-gray-100 dark:bg-slate-800 flex items-center justify-center font-bold text-gray-600 dark:text-gray-300">
+                        {index + 1}
+                      </div>
+                      <span className="text-sm font-medium text-gray-800 dark:text-gray-200">
+                        {product.name}
+                      </span>
                     </div>
-                    <span className="text-sm font-medium text-gray-800 dark:text-gray-200">
-                      {product.name}
+                    <span className="text-sm font-bold text-primary">
+                      {product.qty} terjual
                     </span>
                   </div>
-                  <span className="text-sm font-bold text-primary">
-                    {product.qty} terjual
-                  </span>
-                </div>
-              ))}
+                ))
+              ) : (
+                <p className="text-sm text-gray-500 dark:text-gray-400">
+                  Belum ada transaksi.
+                </p>
+              )}
             </div>
           </div>
 

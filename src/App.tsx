@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { useStore } from './store/useStore';
 import { Layout } from './components/layout/Layout';
@@ -8,6 +8,8 @@ import { POS } from './pages/POS';
 import { Inventory } from './pages/Inventory';
 import { Reports } from './pages/Reports';
 import { Settings } from './pages/Settings';
+
+const API_URL = 'http://localhost:3001';
 
 const ProtectedRoute = ({
   children,
@@ -30,7 +32,36 @@ const ProtectedRoute = ({
 };
 
 function App() {
-  const { isDarkMode } = useStore();
+  const { isDarkMode, setProducts, setTransactions } = useStore();
+
+  useEffect(() => {
+    const fetchInitialData = async () => {
+      try {
+        const [productsResponse, transactionsResponse] = await Promise.all([
+          fetch(`${API_URL}/api/products`),
+          fetch(`${API_URL}/api/transactions`),
+        ]);
+
+        if (!productsResponse.ok) {
+          throw new Error('Gagal mengambil data produk');
+        }
+
+        if (!transactionsResponse.ok) {
+          throw new Error('Gagal mengambil data transaksi');
+        }
+
+        const products = await productsResponse.json();
+        const transactions = await transactionsResponse.json();
+
+        setProducts(products);
+        setTransactions(transactions);
+      } catch (error) {
+        console.error('Gagal mengambil data awal:', error);
+      }
+    };
+
+    fetchInitialData();
+  }, [setProducts, setTransactions]);
 
   return (
     <div className={isDarkMode ? 'dark' : ''}>
@@ -47,6 +78,7 @@ function App() {
             }
           >
             <Route index element={<Dashboard />} />
+            <Route path="dashboard" element={<Dashboard />} />
             <Route path="admin" element={<Dashboard />} />
             <Route path="pos" element={<POS />} />
 

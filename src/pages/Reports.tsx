@@ -15,13 +15,63 @@ export const Reports = () => {
   const itemsPerPage = 10;
 
   const filteredTransactions = transactions.filter(t => {
-    const matchSearch = t.id.toLowerCase().includes(searchQuery.toLowerCase()) || 
+    const matchSearch = t.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
                         t.cashierName.toLowerCase().includes(searchQuery.toLowerCase());
     const matchDate = filterDate ? t.date.startsWith(filterDate) : true;
     const matchMethod = filterMethod ? t.paymentMethod === filterMethod : true;
-    
     return matchSearch && matchDate && matchMethod;
   });
+
+  const handleExportCSV = () => {
+    if (filteredTransactions.length === 0) {
+      alert('Tidak ada data transaksi untuk diekspor.');
+      return;
+    }
+
+    const headers = [
+      'ID Transaksi',
+      'Tanggal',
+      'Kasir',
+      'Metode Pembayaran',
+      'Total Item',
+      'Subtotal (Rp)',
+      'Pajak (Rp)',
+      'Total (Rp)',
+      'Status',
+      'Item Pesanan',
+    ];
+
+    const rows = filteredTransactions.map((tx) => {
+      const itemsSummary = tx.items
+        .map((item) => `${item.product.name} x${item.quantity}`)
+        .join(' | ');
+      return [
+        tx.id,
+        new Date(tx.date).toLocaleString('id-ID'),
+        tx.cashierName,
+        tx.paymentMethod,
+        tx.items.reduce((sum, item) => sum + item.quantity, 0),
+        tx.subtotal,
+        tx.tax,
+        tx.total,
+        tx.status,
+        `"${itemsSummary}"`,
+      ].join(',');
+    });
+
+    // BOM agar Excel bisa baca UTF-8 dengan benar
+    const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    const dateStr = new Date().toISOString().slice(0, 10);
+    link.href = url;
+    link.download = `laporan-penjualan-${dateStr}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
 
   const totalPages = Math.ceil(filteredTransactions.length / itemsPerPage);
   const currentItems = filteredTransactions.slice(
@@ -36,7 +86,10 @@ export const Reports = () => {
           <h1 className="text-2xl font-bold text-gray-800 dark:text-white">Laporan Penjualan</h1>
           <p className="text-gray-500 dark:text-gray-400">Riwayat transaksi dan pendapatan restoran.</p>
         </div>
-        <button className="bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-600 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-lg font-medium flex items-center hover:bg-gray-50 dark:hover:bg-slate-700 transition-colors shadow-sm">
+        <button
+          onClick={handleExportCSV}
+          className="bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-600 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-lg font-medium flex items-center hover:bg-gray-50 dark:hover:bg-slate-700 transition-colors shadow-sm"
+        >
           <Download size={20} className="mr-2" /> Export CSV
         </button>
       </div>
